@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 8: The Impact Of Globalisation On Culture & Economy</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #001233, #002f6c, #003d99);
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #001b5e;
+    padding: 10px 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffcc00;
+  }
+  header span {
+    color: #fff;
+    margin-left: 10px;
+    font-weight: normal;
+  }
+  h2 {
+    color: cyan;
+    margin-top: 20px;
+  }
+  #setContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .set-btn {
+    background: #00aaff;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    width: 250px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .set-btn:hover {
+    background: #007acc;
+  }
+  .quiz-container {
+    display: none;
+    background: #00235b;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+  }
+  .question {
+    font-weight: bold;
+    color: #ffcc00;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  .option {
+    display: block;
+    background: #001b5e;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 8px auto;
+    width: 90%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .option:hover {
+    background: #003d99;
+  }
+  .green { background-color: #00c853 !important; }
+  .red { background-color: #d50000 !important; }
+  .stats {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+  }
+  .stats div {
+    margin: 0 10px;
+    padding: 8px 15px;
+    border-radius: 10px;
+  }
+  .correct-box { background: green; }
+  .wrong-box { background: red; }
+  .reset-btn {
+    background: #00bfff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>Shaheen School & Coaching Center<span>0313 8682068</span></header>
+<h2>Unit 8: The Impact Of Globalisation On Culture & Economy</h2>
+
+<div id="setContainer">
+  <button class="set-btn" onclick="startSet(1)">Set 1 (Words 1–20)</button>
+  <button class="set-btn" onclick="startSet(2)">Set 2 (Words 21–40)</button>
+  <button class="set-btn" onclick="startSet(3)">Set 3 (Words 41–60)</button>
+</div>
+
+<div class="quiz-container" id="quizContainer">
+  <div class="question" id="questionText"></div>
+  <div id="optionsContainer"></div>
+  <div class="stats">
+    <div class="correct-box" id="correctBox">Correct: 0 / 20</div>
+    <div class="wrong-box" id="wrongBox">Wrong: 0</div>
+  </div>
+  <br>
+  <button class="reset-btn" onclick="resetGame()">Reset</button>
+</div>
+
+<script>
+const sets = {
+  1: [
+    { word: "Globalisation", options: ["Globalisation", "Globalizetion", "Globlisation"] },
+    { word: "Culture", options: ["Culture", "Calture", "Cullture"] },
+    { word: "Economy", options: ["Economy", "Econnomy", "Economey"] },
+    { word: "Trade", options: ["Trade", "Traed", "Traid"] },
+    { word: "Exchange", options: ["Exchange", "Exchane", "Exchage"] },
+    { word: "Market", options: ["Market", "Markit", "Marrket"] },
+    { word: "Technology", options: ["Technology", "Technollogy", "Technalogy"] },
+    { word: "Communication", options: ["Communication", "Comunication", "Communicetion"] },
+    { word: "Transportation", options: ["Transportation", "Transportetion", "Transporation"] },
+    { word: "Diversity", options: ["Diversity", "Diversety", "Deversity"] },
+    { word: "Tradition", options: ["Tradition", "Traddition", "Traditon"] },
+    { word: "Innovation", options: ["Innovation", "Inovation", "Innovetion"] },
+    { word: "Economics", options: ["Economics", "Econnomics", "Economicks"] },
+    { word: "Investment", options: ["Investment", "Investmant", "Invesment"] },
+    { word: "Export", options: ["Export", "Expport", "Exporrt"] },
+    { word: "Import", options: ["Import", "Imporrt", "Impoort"] },
+    { word: "Consumer", options: ["Consumer", "Consumar", "Consummer"] },
+    { word: "Cultural", options: ["Cultural", "Caltural", "Culturrel"] },
+    { word: "Society", options: ["Society", "Socity", "Socieity"] },
+    { word: "Language", options: ["Language", "Langauge", "Langage"] }
+  ],
+  2: [
+    { word: "Influence", options: ["Influence", "Influnce", "Influance"] },
+    { word: "Modernization", options: ["Modernization", "Modrenization", "Modernizetion"] },
+    { word: "Westernization", options: ["Westernization", "Westarnization", "Westarnizetion"] },
+    { word: "Traditions", options: ["Traditions", "Tradditions", "Traditons"] },
+    { word: "Values", options: ["Values", "Valuse", "Valews"] },
+    { word: "Ethics", options: ["Ethics", "Ethiks", "Ethecs"] },
+    { word: "Heritage", options: ["Heritage", "Herritage", "Haritage"] },
+    { word: "Economical", options: ["Economical", "Econnomical", "Economicaly"] },
+    { word: "Employment", options: ["Employment", "Employmant", "Emploment"] },
+    { word: "Global", options: ["Global", "Globel", "Globel"] },
+    { word: "International", options: ["International", "Interrnational", "Internatinal"] },
+    { word: "Relationship", options: ["Relationship", "Relationnship", "Relashionship"] },
+    { word: "Exchange", options: ["Exchange", "Exchane", "Exchage"] },
+    { word: "Competition", options: ["Competition", "Competetion", "Competision"] },
+    { word: "Product", options: ["Product", "Prodect", "Prooduct"] },
+    { word: "Demand", options: ["Demand", "Demmand", "Demaand"] },
+    { word: "Supply", options: ["Supply", "Suplly", "Suppley"] },
+    { word: "Resources", options: ["Resources", "Resorces", "Ressources"] },
+    { word: "Manufacturing", options: ["Manufacturing", "Manufecturing", "Manufacturingg"] },
+    { word: "Development", options: ["Development", "Devlopment", "Devalopment"] }
+  ],
+  3: [
+    { word: "Exchange", options: ["Exchange", "Exchane", "Exchage"] },
+    { word: "Cultural", options: ["Cultural", "Caltural", "Culturrel"] },
+    { word: "Influence", options: ["Influence", "Influnce", "Influance"] },
+    { word: "Investment", options: ["Investment", "Investmant", "Invesment"] },
+    { word: "Technology", options: ["Technology", "Technollogy", "Technalogy"] },
+    { word: "Communication", options: ["Communication", "Comunication", "Communicetion"] },
+    { word: "Diversity", options: ["Diversity", "Diversety", "Deversity"] },
+    { word: "Tradition", options: ["Tradition", "Traddition", "Traditon"] },
+    { word: "Modernization", options: ["Modernization", "Modrenization", "Modernizetion"] },
+    { word: "Consumer", options: ["Consumer", "Consumar", "Consummer"] },
+    { word: "Employment", options: ["Employment", "Employmant", "Emploment"] },
+    { word: "Economy", options: ["Economy", "Econnomy", "Economey"] },
+    { word: "Market", options: ["Market", "Markit", "Marrket"] },
+    { word: "Export", options: ["Export", "Expport", "Exporrt"] },
+    { word: "Import", options: ["Import", "Imporrt", "Impoort"] },
+    { word: "Globalisation", options: ["Globalisation", "Globalizetion", "Globlisation"] },
+    { word: "Economics", options: ["Economics", "Econnomics", "Economicks"] },
+    { word: "Culture", options: ["Culture", "Calture", "Cullture"] },
+    { word: "Society", options: ["Society", "Socity", "Socieity"] },
+    { word: "Heritage", options: ["Heritage", "Herritage", "Haritage"] }
+  ]
+};
+
+let currentSet = [];
+let currentIndex = 0;
+let correct = 0;
+let wrong = 0;
+
+function startSet(setNum) {
+  currentSet = sets[setNum];
+  currentIndex = 0;
+  correct = 0;
+  wrong = 0;
+  document.getElementById("setContainer").style.display = "none";
+  document.getElementById("quizContainer").style.display = "block";
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = currentSet[currentIndex];
+  document.getElementById("questionText").innerText = "Choose the correct spelling:";
+  const optionsHTML = q.options
+    .map(opt => `<button class='option' onclick='checkAnswer(this, "${opt}", "${q.word}")'>${opt}</button>`)
+    .join("");
+  document.getElementById("optionsContainer").innerHTML = optionsHTML;
+  document.getElementById("correctBox").innerText = `Correct: ${correct} / 20`;
+  document.getElementById("wrongBox").innerText = `Wrong: ${wrong}`;
+}
+
+function checkAnswer(btn, selected, correctWord) {
+  const allOptions = document.querySelectorAll(".option");
+  allOptions.forEach(o => o.disabled = true);
+
+  if (selected === correctWord) {
+    btn.classList.add("green");
+    correct++;
+  } else {
+    btn.classList.add("red");
+    const correctBtn = Array.from(allOptions).find(b => b.innerText === correctWord);
+    if (correctBtn) correctBtn.classList.add("green");
+    wrong++;
+  }
+
+  document.getElementById("correctBox").innerText = `Correct: ${correct} / 20`;
+  document.getElementById("wrongBox").innerText = `Wrong: ${wrong}`;
+
+  setTimeout(() => {
+    currentIndex++;
+    if (currentIndex < currentSet.length) loadQuestion();
+    else {
+      document.getElementById("questionText").innerText = `Set complete! ✅ Your score: ${correct}/20`;
+      document.getElementById("optionsContainer").innerHTML = "";
+    }
+  }, 800);
+}
+
+function resetGame() {
+  document.getElementById("quizContainer").style.display = "none";
+  document.getElementById("setContainer").style.display = "flex";
+}
+</script>
+</body>
+</html>
